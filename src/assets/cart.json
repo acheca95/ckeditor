@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Teclado mecánico",
+    "description": "Teclado compacto con interruptores táctiles.",
+    "price": 89.9,
+    "quantity": 1
+  },
+  {
+    "id": 2,
+    "name": "Ratón inalámbrico",
+    "description": "Ratón ergonómico con conexión Bluetooth.",
+    "price": 49.5,
+    "quantity": 2
+  },
+  {
+    "id": 3,
+    "name": "Soporte para portátil",
+    "description": "Soporte de aluminio regulable en altura.",
+    "price": 34.99,
+    "quantity": 1
+  }
+]

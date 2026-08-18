@@ -1,0 +1,17 @@
+.editor-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e6e9ef;
+  border-radius: 12px;
+  background: #fbfcfe;
+}
+
+h2 {
+  margin: 0 0 14px;
+  color: #30394a;
+  font-size: 1rem;
+}
+
+:host ::ng-deep .ck-editor__editable_inline {
+  min-height: 190px;
+}

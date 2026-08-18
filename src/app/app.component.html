@@ -1,0 +1,37 @@
+<main class="page-shell">
+  <section class="intro" aria-labelledby="page-title">
+    <span class="eyebrow">Angular 18 + CKEditor 5</span>
+    <h1 id="page-title">Prueba de editores de texto</h1>
+    <p>Pulsa la pestaña para mostrar u ocultar las cuatro instancias. El contenido se conserva aunque cierres el panel.</p>
+  </section>
+
+  <section class="editors-panel">
+    <button
+      class="panel-tab"
+      type="button"
+      (click)="toggleEditors()"
+      [attr.aria-expanded]="editorsVisible"
+      aria-controls="editors-content"
+    >
+      <span>{{ editorsVisible ? 'Ocultar editores' : 'Mostrar editores' }}</span>
+      <span class="panel-tab__icon" [class.panel-tab__icon--open]="editorsVisible" aria-hidden="true">⌄</span>
+    </button>
+
+    <div
+      *ngIf="editorsVisible"
+      id="editors-content"
+      class="editors-grid"
+      role="region"
+      aria-label="Cuatro editores CKEditor"
+    >
+      <app-text-editor
+        *ngFor="let value of editorValues; let i = index; trackBy: trackEditorByIndex"
+        [label]="'Editor ' + (i + 1)"
+        [value]="value"
+        (valueChange)="updateEditor(i, $event)"
+      ></app-text-editor>
+    </div>
+  </section>
+
+  <app-cart></app-cart>
+</main>

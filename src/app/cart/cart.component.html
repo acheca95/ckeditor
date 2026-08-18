@@ -1,0 +1,58 @@
+<section class="cart" aria-labelledby="cart-title">
+  <header class="cart__header">
+    <div>
+      <span class="cart__eyebrow">Ejemplo con Angular Signals</span>
+      <h2 id="cart-title">Carrito de compra</h2>
+    </div>
+    <span class="cart__badge">{{ itemCount() }} artículos</span>
+  </header>
+
+  <p *ngIf="loading()" class="cart__message">Cargando productos desde el JSON…</p>
+
+  <div *ngIf="error()" class="cart__message cart__message--error" role="alert">
+    <span>{{ error() }}</span>
+    <button type="button" (click)="loadCart()">Reintentar</button>
+  </div>
+
+  <ng-container *ngIf="!loading() && !error()">
+    <div *ngIf="items().length; else emptyCart" class="cart__content">
+      <div class="cart__items">
+        <article
+          *ngFor="let item of items(); trackBy: trackItemById"
+          class="cart-item"
+        >
+          <div class="cart-item__symbol" aria-hidden="true">{{ item.name.charAt(0) }}</div>
+
+          <div class="cart-item__info">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+            <strong>{{ item.price | currency:'EUR':'symbol':'1.2-2' }}</strong>
+          </div>
+
+          <div class="cart-item__actions">
+            <div class="quantity" aria-label="Selector de cantidad">
+              <button type="button" (click)="changeQuantity(item.id, -1)" [disabled]="item.quantity === 1" aria-label="Restar una unidad">−</button>
+              <span aria-live="polite">{{ item.quantity }}</span>
+              <button type="button" (click)="changeQuantity(item.id, 1)" aria-label="Añadir una unidad">+</button>
+            </div>
+            <button class="remove" type="button" (click)="removeItem(item.id)">Eliminar</button>
+          </div>
+        </article>
+      </div>
+
+      <aside class="summary" aria-label="Resumen del carrito">
+        <h3>Resumen</h3>
+        <div><span>Subtotal</span><strong>{{ subtotal() | currency:'EUR' }}</strong></div>
+        <div><span>IVA (21 %)</span><strong>{{ tax() | currency:'EUR' }}</strong></div>
+        <div class="summary__total"><span>Total</span><strong>{{ total() | currency:'EUR' }}</strong></div>
+      </aside>
+    </div>
+
+    <ng-template #emptyCart>
+      <div class="cart__empty">
+        <p>El carrito está vacío.</p>
+        <button type="button" (click)="loadCart()">Restaurar productos</button>
+      </div>
+    </ng-template>
+  </ng-container>
+</section>

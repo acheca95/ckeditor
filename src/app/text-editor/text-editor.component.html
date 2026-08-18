@@ -1,0 +1,9 @@
+<article class="editor-card">
+  <h2>{{ label }}</h2>
+  <ckeditor
+    [editor]="Editor"
+    [config]="editorConfig"
+    [ngModel]="value"
+    (ngModelChange)="onValueChange($event)"
+  ></ckeditor>
+</article>
